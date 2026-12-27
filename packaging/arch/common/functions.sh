@@ -26,6 +26,9 @@ arch_check_portal_payload() {
 	test -f "$config_root/environment.d/argvus.conf"
 	test -f "$config_root/environment.d/wayland.conf"
 	test -f "$config_root/xdg-desktop-portal/hyprland-portals.conf"
+	# The GTK chooser must stay behind the ARGVUS one, as the fallback.
+	grep -qx 'org.freedesktop.impl.portal.FileChooser=argvus;gtk' \
+		"$config_root/xdg-desktop-portal/hyprland-portals.conf"
 	! find "$source_root" -name '*.service' -print -quit | grep -q .
 }
 

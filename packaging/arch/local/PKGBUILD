@@ -8,6 +8,7 @@ url="https://github.com/argvus/argvus-portal"
 license=('GPL-3.0-only')
 depends=(
   'argvus'
+  'argvus-files'
   'argvus-session'
   'xdg-desktop-portal'
   'xdg-desktop-portal-hyprland'
