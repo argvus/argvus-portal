@@ -18,7 +18,40 @@ Wayland, DBus and xdg-desktop-portal integration defaults for ARGVUS.
 This Arch package owns the portal/environment configuration layer extracted
 from the larger `argvus` desktop package. It provides systemd `environment.d`
 defaults and the Hyprland portal backend preference, without shipping portal
-service units owned by upstream packages.
+service units owned by upstream packages. The preference makes the ARGVUS file
+chooser of the `argvus-files` package the first choice for file dialogs, with
+the GTK chooser as fallback. The package depends on `argvus-files`.
+
+## File chooser
+
+`argvus-files` serves `org.freedesktop.impl.portal.FileChooser`. The packaged
+preference lists it first, and the GTK chooser answers only when `argvus-files`
+is not installed:
+
+```text
+org.freedesktop.impl.portal.FileChooser=argvus;gtk
+```
+
+Applications that do not use the portal keep their own file dialog.
+
+To use the GTK chooser instead, create
+`~/.config/xdg-desktop-portal/hyprland-portals.conf` with the whole content
+below. This file replaces the system configuration, so it must contain all
+three lines:
+
+```ini
+[preferred]
+default=hyprland;gtk
+org.freedesktop.impl.portal.FileChooser=gtk
+```
+
+Then restart the portal:
+
+```sh
+systemctl --user restart xdg-desktop-portal
+```
+
+The per-language guides in [`docs/`](docs/) describe the same steps.
 
 ## Build and install
 
